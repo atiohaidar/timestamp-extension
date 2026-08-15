@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timestamp Extension</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      user-select: none;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .title-icon {
+      color: var(--accent);
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .section {
+      margin-bottom: 16px;
+    }
+
+    .label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .preview-box {
+      background: var(--card-bg);
+      border: 1px dashed var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      word-break: break-all;
+      text-align: center;
+    }
+
+    .shortcut-info {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    kbd {
+      background: #334155;
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .btn-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 11px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      margin-top: 6px;
+      display: inline-block;
+    }
+
+    .btn-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">
+      <span class="title-icon">⏱️</span> Timestamp Paste
+    </div>
+    <span class="badge">V3 Light</span>
+  </div>
+
+  <div class="section">
+    <label class="label" for="formatSelect">Timestamp Format</label>
+    <select id="formatSelect">
+      <option value="HH:mm:ss YYYY-MM-DD">17:55:00 2026-08-15 (Time First - Standard)</option>
+      <option value="HH:mm YYYY-MM-DD">17:55 2026-08-15 (Time First - No Sec)</option>
+      <option value="YYYY-MM-DD HH:mm:ss">2026-08-15 17:55:00 (Date First)</option>
+      <option value="YYYY-MM-DD">2026-08-15 (Date Only)</option>
+      <option value="HH:mm:ss">17:55:00 (Time Only)</option>
+      <option value="ISO">ISO 8601 String</option>
+      <option value="UNIX">Unix Epoch Seconds</option>
+    </select>
+  </div>
+
+  <div class="section">
+    <span class="label">Live Preview</span>
+    <div class="preview-box" id="previewText">...</div>
+  </div>
+
+  <div class="section">
+    <div class="shortcut-info">
+      <span>Shortcut:</span>
+      <span><kbd id="shortcutKbd">Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>;</kbd> <small style="color:var(--accent)">(Excel Style)</small></span>
+    </div>
+    <button class="btn-link" id="changeShortcutBtn">Configure custom shortcut in Chrome</button>
+  </div>
+
+  <div class="section">
+    <span class="label">Test Box (Focus & press shortcut):</span>
+    <input type="text" id="testInput" placeholder="Click here and press Ctrl+Shift+; ..." />
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
