@@ -4,29 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Timestamp Extension</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Nunito:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --accent: #38bdf8;
-      --accent-hover: #0284c7;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #334155;
+      --bg: #f4f4f0;
+      --bg-2: #e9e9e4;
+      --surface: #fcfcfa;
+      --raised: #ffffff;
+      --border: #dadad3;
+      --border-strong: #cfcfc7;
+      --text: #292925;
+      --body: #555650;
+      --muted: #6b6b64;
+      --display: Nunito, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     }
 
     body {
       width: 320px;
+      padding: 8px 16px 20px;
       background: var(--bg);
       color: var(--text);
-      padding: 16px;
+      font: 700 15px/1.4 var(--display);
       user-select: none;
     }
 
@@ -34,154 +41,190 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      height: 48px;
+      margin-right: -12px;
     }
 
-    .title {
-      font-size: 18px;
-      font-weight: 700;
-      display: flex;
+    h1 {
+      font: 800 19px/1.3 var(--display);
+    }
+
+    .icon-btn {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      letter-spacing: -0.02em;
-    }
-
-    .title-icon {
-      color: var(--accent);
-    }
-
-    .badge {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 12px;
-      font-weight: 600;
-    }
-
-    .section {
-      margin-bottom: 16px;
-    }
-
-    .label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    select, input[type="text"] {
-      width: 100%;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 10px;
+      background: none;
       color: var(--text);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.2s;
+      cursor: pointer;
     }
 
-    select:focus, input[type="text"]:focus {
-      border-color: var(--accent);
+    .icon-btn:hover {
+      background: var(--bg-2);
     }
 
-    .preview-box {
-      background: var(--card-bg);
-      border: 1px dashed var(--border);
-      padding: 12px;
-      border-radius: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--accent);
-      word-break: break-all;
-      text-align: center;
-    }
-
-    .shortcut-info {
-      background: rgba(30, 41, 59, 0.7);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 11px;
-      color: var(--text-muted);
+    /* The live time is the select's face; the native select sits on top, transparent */
+    .field {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      height: 68px;
+      margin-top: 6px;
+      padding: 0 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--raised);
+    }
+
+    .field:hover {
+      border-color: var(--muted);
+    }
+
+    .field:focus-within {
+      outline: 2px solid var(--text);
+      outline-offset: -1px;
+    }
+
+    .field select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      opacity: 0;
+      background: var(--raised);
+      color: var(--text);
+      font: 500 16px/1.4 var(--mono);
+      cursor: pointer;
+    }
+
+    .preview {
+      font: 500 20px/1.4 var(--mono);
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+
+    .preview.long {
+      font-size: 15px;
+    }
+
+    .field svg {
+      flex: none;
+    }
+
+    .keys {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
     }
 
     kbd {
-      background: #334155;
-      color: #fff;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11px;
-      font-weight: 600;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      padding: 7px 14px;
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 3px;
+      border-radius: 9px;
+      background: var(--surface);
+      font: 500 15px/1.4 var(--mono);
     }
 
-    .btn-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 11px;
-      cursor: pointer;
+    .menu {
+      position: fixed;
+      inset: 54px 8px auto auto;
+      width: 220px;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 8px 24px rgba(28, 29, 27, .14);
+    }
+
+    .menu::backdrop {
+      background: transparent;
+    }
+
+    .menu label {
+      display: block;
+      padding: 4px 8px;
+      font-size: 13px;
+      color: var(--body);
+    }
+
+    .menu input {
+      display: block;
+      width: 100%;
+      height: 40px;
+      margin-bottom: 4px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--raised);
+      color: var(--text);
+      font: 500 14px/1.4 var(--mono);
+    }
+
+    .menu button {
+      display: block;
+      width: 100%;
+      height: 44px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 8px;
       background: none;
-      border: none;
-      padding: 0;
-      margin-top: 6px;
-      display: inline-block;
+      color: var(--text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
     }
 
-    .btn-link:hover {
-      text-decoration: underline;
+    .menu button:hover {
+      background: var(--bg-2);
+    }
+
+    .menu input:focus,
+    button:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: -1px;
     }
   </style>
 </head>
 <body>
   <div class="header">
-    <div class="title">
-      <span class="title-icon">⏱️</span> Timestamp Paste
-    </div>
-    <span class="badge">V3 Light</span>
+    <h1>Timestamp Paste</h1>
+    <button type="button" class="icon-btn" id="btnMenu" aria-label="Menu" aria-haspopup="dialog">
+      <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="3.2" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="8" cy="12.8" r="1.3"/></svg>
+    </button>
   </div>
 
-  <div class="section">
-    <label class="label" for="formatSelect">Timestamp Format</label>
-    <select id="formatSelect">
-      <option value="HH:mm:ss YYYY-MM-DD">17:55:00 2026-08-15 (Time First - Standard)</option>
-      <option value="HH:mm YYYY-MM-DD">17:55 2026-08-15 (Time First - No Sec)</option>
-      <option value="YYYY-MM-DD HH:mm:ss">2026-08-15 17:55:00 (Date First)</option>
-      <option value="YYYY-MM-DD">2026-08-15 (Date Only)</option>
-      <option value="HH:mm:ss">17:55:00 (Time Only)</option>
-      <option value="ISO">ISO 8601 String</option>
-      <option value="UNIX">Unix Epoch Seconds</option>
+  <div class="field">
+    <select id="formatSelect" aria-label="Timestamp format">
+      <option value="HH:mm:ss YYYY-MM-DD">17:55:00 2026-08-15</option>
+      <option value="HH:mm YYYY-MM-DD">17:55 2026-08-15</option>
+      <option value="YYYY-MM-DD HH:mm:ss">2026-08-15 17:55:00</option>
+      <option value="YYYY-MM-DD">2026-08-15</option>
+      <option value="HH:mm:ss">17:55:00</option>
+      <option value="ISO">ISO 8601</option>
+      <option value="UNIX">Unix Epoch</option>
     </select>
+    <span class="preview" id="previewText" aria-hidden="true"></span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
   </div>
 
-  <div class="section">
-    <span class="label">Live Preview</span>
-    <div class="preview-box" id="previewText">...</div>
+  <div class="keys">
+    <kbd id="shortcutKbd">Ctrl</kbd><kbd>Shift</kbd><kbd>;</kbd>
   </div>
 
-  <div class="section">
-    <div class="shortcut-info">
-      <span>Shortcut:</span>
-      <span><kbd id="shortcutKbd">Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>;</kbd> <small style="color:var(--accent)">(Excel Style)</small></span>
-    </div>
-    <button class="btn-link" id="changeShortcutBtn">Configure custom shortcut in Chrome</button>
-  </div>
-
-  <div class="section">
-    <span class="label">Test Box (Focus & press shortcut):</span>
-    <input type="text" id="testInput" placeholder="Click here and press Ctrl+Shift+; ..." />
-  </div>
+  <dialog class="menu" id="menuDialog" aria-label="Menu">
+    <label for="testInput">Test Box</label>
+    <input type="text" id="testInput" />
+    <button type="button" id="changeShortcutBtn">Change shortcut</button>
+  </dialog>
 
   <script src="popup.js"></script>
 </body>

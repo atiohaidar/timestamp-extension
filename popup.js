@@ -3,6 +3,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const previewText = document.getElementById('previewText');
   const shortcutKbd = document.getElementById('shortcutKbd');
   const changeShortcutBtn = document.getElementById('changeShortcutBtn');
+  const btnMenu = document.getElementById('btnMenu');
+  const menuDialog = document.getElementById('menuDialog');
 
   // Detect Mac OS for kbd label
   if (navigator.platform.toUpperCase().indexOf('MAC') >= 0) {
@@ -23,6 +25,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Menu
+  btnMenu.addEventListener('click', () => menuDialog.showModal());
+  menuDialog.addEventListener('click', (e) => {
+    if (e.target === menuDialog) menuDialog.close();
+  });
+
   // Shortcut settings redirect
   changeShortcutBtn.addEventListener('click', () => {
     chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
@@ -31,7 +39,21 @@ document.addEventListener('DOMContentLoaded', () => {
   function updatePreview() {
     const pattern = formatSelect.value;
     previewText.textContent = getFormattedTimestamp(pattern);
+    previewText.classList.toggle('long', previewText.textContent.length > 19);
   }
+
+  // Show the current time in the options. Refreshed before the list opens, not while it is open.
+  function updateOptions() {
+    for (const option of formatSelect.options) {
+      if (option.value !== 'ISO' && option.value !== 'UNIX') {
+        option.textContent = getFormattedTimestamp(option.value);
+      }
+    }
+  }
+
+  updateOptions();
+  formatSelect.addEventListener('pointerdown', updateOptions);
+  formatSelect.addEventListener('focus', updateOptions);
 
   // Live timer for preview
   setInterval(updatePreview, 1000);
